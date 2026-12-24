@@ -2,7 +2,7 @@
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/hero-mobile-static.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-static.svg">
   <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
-  <img src="assets/hero.svg" alt="Hasan Bera Kabadayı, full-stack developer. Four products, each built on three stacks: React with Express, Angular with Spring Boot and Angular with ASP.NET Core, all on PostgreSQL." width="100%">
+  <img src="assets/hero.svg" alt="Hasan Bera Kabadayı, full-stack developer. Languages: TypeScript, PHP, Java, C#, Go. Frontend: React, Next.js, Angular. Backend: Node.js, Laravel, Spring Boot, .NET. Data: PostgreSQL, Redis, Prisma." width="100%">
 </picture>
 
 I build the same product on more than one stack. The screens end up looking alike; the differences that matter show up when two requests arrive at once, so that is where most of the tests are.
@@ -60,4 +60,7 @@ I build the same product on more than one stack. The screens end up looking alik
 
 ## Activity
 
-<img src="assets/activity.svg" alt="Contribution heatmap for the last year" width="100%">
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/activity-mobile.svg">
+  <img src="assets/activity.svg" alt="Contributions in the last year drawn as a city, one building per active day" width="100%">
+</picture>
