@@ -1,98 +1,63 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-static-mobile-dark.svg">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/banner-static-mobile-light.svg">
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/banner-static-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-static-light.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/banner-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Hasan Bera Kabadayı — Full-stack Developer. Animated name with scrolling frontend and backend technologies." width="100%">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/hero-mobile-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-static.svg">
+  <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
+  <img src="assets/hero.svg" alt="Hasan Bera Kabadayı, full-stack developer. Four products, each built on three stacks: React with Express, Angular with Spring Boot and Angular with ASP.NET Core, all on PostgreSQL." width="100%">
 </picture>
 
-[Projects](#projects) · [Repositories](https://github.com/hassanbera?tab=repositories)
-
-## Technologies
-
-**Languages**
-
-<p>
-<img src="assets/icons/javascript.svg" alt="JavaScript" title="JavaScript" width="38" height="38" /> &nbsp; <img src="assets/icons/typescript.svg" alt="TypeScript" title="TypeScript" width="38" height="38" /> &nbsp; <img src="assets/icons/python.svg" alt="Python" title="Python" width="38" height="38" /> &nbsp; <img src="assets/icons/java.svg" alt="Java" title="Java" width="38" height="38" /> &nbsp; <img src="assets/icons/csharp.svg" alt="C#" title="C#" width="38" height="38" /> &nbsp; <img src="assets/icons/cplusplus.svg" alt="C++" title="C++" width="38" height="38" />
-</p>
-
-**Frontend**
-
-<p>
-<img src="assets/icons/react.svg" alt="React" title="React" width="38" height="38" /> &nbsp; <img src="assets/icons/angular.svg" alt="Angular" title="Angular" width="38" height="38" /> &nbsp; <img src="assets/icons/nextjs.svg" alt="Next.js" title="Next.js" width="38" height="38" /> &nbsp; <img src="assets/icons/html5.svg" alt="HTML5" title="HTML5" width="38" height="38" /> &nbsp; <img src="assets/icons/css3.svg" alt="CSS3" title="CSS3" width="38" height="38" />
-</p>
-
-**Backend**
-
-<p>
-<img src="assets/icons/nodejs.svg" alt="Node.js" title="Node.js" width="38" height="38" /> &nbsp; <img src="assets/icons/express.svg" alt="Express" title="Express" width="38" height="38" /> &nbsp; <img src="assets/icons/nestjs.svg" alt="NestJS" title="NestJS" width="38" height="38" /> &nbsp; <img src="assets/icons/spring.svg" alt="Spring Boot" title="Spring Boot" width="38" height="38" /> &nbsp; <img src="assets/icons/dotnetcore.svg" alt="ASP.NET Core" title="ASP.NET Core" width="38" height="38" />
-</p>
-
-**Data & tools**
-
-<p>
-<img src="assets/icons/postgresql.svg" alt="PostgreSQL" title="PostgreSQL" width="38" height="38" /> &nbsp; <img src="assets/icons/prisma.svg" alt="Prisma" title="Prisma" width="38" height="38" /> &nbsp; <img src="assets/icons/docker.svg" alt="Docker" title="Docker" width="38" height="38" /> &nbsp; <img src="assets/icons/git.svg" alt="Git" title="Git" width="38" height="38" />
-</p>
+I build the same product on more than one stack. The screens end up looking alike; the differences that matter show up when two requests arrive at once, so that is where most of the tests are.
 
 ## Projects
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/hassanbera/taskboard-spring"><img src="https://raw.githubusercontent.com/hassanbera/taskboard-spring/main/docs/desktop.png" alt="TaskBoard application preview" width="100%" /></a>
-<h3>TaskBoard</h3>
-<p>Kanban boards, custom columns, drag-and-drop cards and filters.</p>
-<p><a href="https://github.com/hassanbera/taskboard-spring">Angular + Spring Boot</a> · <a href="https://github.com/hassanbera/taskboard-dotnet">Angular + .NET</a> · <a href="https://github.com/hassanbera/taskboard">React + Express</a></p>
+<a href="https://github.com/hassanbera/hookwatch"><img src="https://raw.githubusercontent.com/hassanbera/hookwatch/main/docs/desktop.png" alt="HookWatch delivery dashboard" width="100%" /></a>
+<h3>HookWatch</h3>
+<p>Webhook delivery with a queue that lives in PostgreSQL. Workers claim jobs with <code>SKIP LOCKED</code>, sign each request with HMAC-SHA256 and retry with backoff. Every attempt is kept.</p>
+<p><a href="https://github.com/hassanbera/hookwatch">React + Express</a> · <a href="https://github.com/hassanbera/hookwatch-spring">Angular + Spring Boot</a> · <a href="https://github.com/hassanbera/hookwatch-dotnet">Angular + .NET</a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/hassanbera/paytrack-spring"><img src="https://raw.githubusercontent.com/hassanbera/paytrack-spring/main/docs/desktop.png" alt="PayTrack application preview" width="100%" /></a>
+<a href="https://github.com/hassanbera/paytrack"><img src="https://raw.githubusercontent.com/hassanbera/paytrack/main/docs/desktop.png" alt="PayTrack payment plans" width="100%" /></a>
 <h3>PayTrack</h3>
-<p>Installment plans, partial payments and payment history.</p>
-<p><a href="https://github.com/hassanbera/paytrack-spring">Angular + Spring Boot</a> · <a href="https://github.com/hassanbera/paytrack-dotnet">Angular + .NET</a> · <a href="https://github.com/hassanbera/paytrack">React + Express</a></p>
+<p>Installment plans, partial payments and payment history. Money is integer kuruş, payments are idempotent, and ten parallel payments never collect more than the installment.</p>
+<p><a href="https://github.com/hassanbera/paytrack">React + Express</a> · <a href="https://github.com/hassanbera/paytrack-spring">Angular + Spring Boot</a> · <a href="https://github.com/hassanbera/paytrack-dotnet">Angular + .NET</a></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/hassanbera/hookwatch-spring"><img src="https://raw.githubusercontent.com/hassanbera/hookwatch-spring/main/docs/desktop.png" alt="HookWatch application preview" width="100%" /></a>
-<h3>HookWatch</h3>
-<p>Signed webhook delivery, automatic retries and delivery logs.</p>
-<p><a href="https://github.com/hassanbera/hookwatch-spring">Angular + Spring Boot</a> · <a href="https://github.com/hassanbera/hookwatch-dotnet">Angular + .NET</a> · <a href="https://github.com/hassanbera/hookwatch">React + Express</a></p>
+<a href="https://github.com/hassanbera/slotbook-spring"><img src="https://raw.githubusercontent.com/hassanbera/slotbook-spring/main/docs/desktop.png" alt="SlotBook weekly calendar" width="100%" /></a>
+<h3>SlotBook</h3>
+<p>Weekly appointment calendar. Double booking is ruled out by a GiST exclusion constraint rather than application code, and opposite reassignments end in a conflict, not a deadlock.</p>
+<p><a href="https://github.com/hassanbera/slotbook-spring">Angular + Spring Boot</a> · <a href="https://github.com/hassanbera/slotbook-dotnet">Angular + .NET</a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/hassanbera/slotbook-spring"><img src="https://raw.githubusercontent.com/hassanbera/slotbook-spring/main/docs/desktop.png" alt="SlotBook application preview" width="100%" /></a>
-<h3>SlotBook</h3>
-<p>Weekly appointments, employee filters and conflict checks.</p>
-<p><a href="https://github.com/hassanbera/slotbook-spring">Angular + Spring Boot</a> · <a href="https://github.com/hassanbera/slotbook-dotnet">Angular + .NET</a></p>
+<a href="https://github.com/hassanbera/taskboard"><img src="https://raw.githubusercontent.com/hassanbera/taskboard/main/docs/desktop.png" alt="TaskBoard Kanban board" width="100%" /></a>
+<h3>TaskBoard</h3>
+<p>Kanban boards with custom columns, filters and drag-and-drop cards.</p>
+<p><a href="https://github.com/hassanbera/taskboard">React + Express</a> · <a href="https://github.com/hassanbera/taskboard-spring">Angular + Spring Boot</a> · <a href="https://github.com/hassanbera/taskboard-dotnet">Angular + .NET</a></p>
 </td>
 </tr>
 </table>
 
-<details>
-<summary>Implementation stacks</summary>
-
-| Frontend | Backend | Database |
+| Frontend | Backend | Data |
 | --- | --- | --- |
+| React + TypeScript | Express + TypeScript | Prisma + PostgreSQL |
 | Angular + TypeScript | Java + Spring Boot | JPA + Flyway + PostgreSQL |
 | Angular + TypeScript | C# + ASP.NET Core | EF Core + PostgreSQL |
-| React + TypeScript | Express + TypeScript | Prisma + PostgreSQL |
 
-</details>
+## Also
 
-## GitHub
+- [ironfront](https://github.com/hassanbera/ironfront): four-player 3D RTS prototype with a Three.js client and an authoritative Go WebSocket server.
+- [relaydesk](https://github.com/hassanbera/relaydesk): IT service management with Next.js, NestJS, TypeORM and PostgreSQL.
+- [kanban-lab](https://github.com/hassanbera/kanban-lab): three Kanban applications in one workspace: vanilla, Next.js and React + Vite.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hassanbera&amp;name=Hasan%20Bera%20Kabaday%C4%B1&amp;theme=github_dark">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hassanbera&amp;name=Hasan%20Bera%20Kabaday%C4%B1&amp;theme=github" alt="GitHub activity and contributions" width="100%">
-</picture>
+## Tools
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=hassanbera&amp;theme=github_dark">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=hassanbera&amp;theme=github" alt="GitHub stars, commits, pull requests and contributions" width="49%">
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=hassanbera&amp;theme=github_dark">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=hassanbera&amp;theme=github" alt="Languages used across GitHub repositories" width="49%">
-</picture>
+<p>
+<img src="assets/icons/typescript.svg" alt="TypeScript" title="TypeScript" width="34" height="34" /> &nbsp; <img src="assets/icons/javascript.svg" alt="JavaScript" title="JavaScript" width="34" height="34" /> &nbsp; <img src="assets/icons/java.svg" alt="Java" title="Java" width="34" height="34" /> &nbsp; <img src="assets/icons/csharp.svg" alt="C#" title="C#" width="34" height="34" /> &nbsp; <img src="assets/icons/python.svg" alt="Python" title="Python" width="34" height="34" /> &nbsp; <img src="assets/icons/cplusplus.svg" alt="C++" title="C++" width="34" height="34" /> &nbsp; <img src="assets/icons/react.svg" alt="React" title="React" width="34" height="34" /> &nbsp; <img src="assets/icons/angular.svg" alt="Angular" title="Angular" width="34" height="34" /> &nbsp; <img src="assets/icons/nextjs.svg" alt="Next.js" title="Next.js" width="34" height="34" /> &nbsp; <img src="assets/icons/nodejs.svg" alt="Node.js" title="Node.js" width="34" height="34" /> &nbsp; <img src="assets/icons/express.svg" alt="Express" title="Express" width="34" height="34" /> &nbsp; <img src="assets/icons/nestjs.svg" alt="NestJS" title="NestJS" width="34" height="34" /> &nbsp; <img src="assets/icons/spring.svg" alt="Spring Boot" title="Spring Boot" width="34" height="34" /> &nbsp; <img src="assets/icons/dotnetcore.svg" alt="ASP.NET Core" title="ASP.NET Core" width="34" height="34" /> &nbsp; <img src="assets/icons/postgresql.svg" alt="PostgreSQL" title="PostgreSQL" width="34" height="34" /> &nbsp; <img src="assets/icons/prisma.svg" alt="Prisma" title="Prisma" width="34" height="34" /> &nbsp; <img src="assets/icons/docker.svg" alt="Docker" title="Docker" width="34" height="34" /> &nbsp; <img src="assets/icons/git.svg" alt="Git" title="Git" width="34" height="34" />
+</p>
+
+## Activity
+
+<img src="assets/activity.svg" alt="Contribution heatmap for the last year" width="100%">
