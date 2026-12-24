@@ -1,161 +1,149 @@
-// Writes the profile header in four variants: desktop and mobile, each with
-// and without motion. GitHub serves SVGs as images, so everything is inline
-// and only system fonts are used.
+// Writes the profile header: a terminal with a spinning ASCII torus on one
+// side and a typed summary on the other. Four variants: desktop and mobile,
+// each with and without motion. GitHub serves SVGs as images, so everything is
+// inline and only system fonts are used.
 import { writeFileSync } from 'node:fs';
 
 const ink = '#eef1f5';
 const muted = '#8d98a7';
 const line = '#27313d';
 const panel = '#0b0e13';
-const node = '#131922';
+const bar = '#131922';
+const accent = '#34c6cb';
+const green = '#45b782';
 
-const products = [
-  { name: 'HookWatch', color: '#34c6cb', rule: 'SKIP LOCKED' },
-  { name: 'PayTrack', color: '#45b782', rule: 'CHECK (amount > 0)' },
-  { name: 'SlotBook', color: '#8b9bff', rule: 'EXCLUDE USING gist' },
-  { name: 'TaskBoard', color: '#e5804f', rule: 'FOR UPDATE' },
+const rows = [
+  ['Role', 'Full-stack developer'],
+  ['Languages', 'TypeScript, PHP, Java, C#, Go'],
+  ['Frontend', 'React, Next.js, Angular'],
+  ['Backend', 'Node.js, Laravel, Spring Boot, .NET'],
+  ['Data', 'PostgreSQL, Redis, Prisma'],
+  ['Products', 'HookWatch, PayTrack, SlotBook, TaskBoard'],
 ];
 
-// Diagram coordinates are local: 620 wide, 300 tall.
-const routes = [
-  'M65,40 H400 C445,40 435,75 480,75 H545',
-  'M65,160 H130 C185,160 185,120 240,120 H400 C440,120 440,82 480,82 H545',
-  'M65,160 H130 C185,160 185,200 240,200 H400 C450,200 435,90 480,90 H545',
-];
+const frames = 72;
+const seconds = 7.2;
+const cols = 44;
+const lines = 23;
+const shades = '.,-~:;=!*#$@';
 
-const boxes = [
-  { x: 0, y: 18, w: 130, label: 'React' },
-  { x: 0, y: 138, w: 130, label: 'Angular' },
-  { x: 240, y: 18, w: 160, label: 'Express' },
-  { x: 240, y: 98, w: 160, label: 'Spring Boot' },
-  { x: 240, y: 178, w: 160, label: 'ASP.NET Core' },
-  { x: 480, y: 58, w: 130, label: 'PostgreSQL' },
-];
-
-const cycle = 6; // seconds for one packet to cross
-const ruleCycle = 8;
-
-// A packet is a head and two fading followers on the same path.
-const tail = [
-  { r: 5, opacity: 1, lag: 0 },
-  { r: 3.6, opacity: 0.5, lag: 0.07 },
-  { r: 2.4, opacity: 0.25, lag: 0.14 },
-];
-
-function diagram(animated) {
-  const tracks = routes
-    .map((d) => `<path d="${d}" fill="none" stroke="${line}" stroke-width="1.5"/>`)
-    .join('');
-
-  // The still version keeps the tracks and leaves the packets out.
-  const packets = !animated
-    ? ''
-    : routes
-        .flatMap((d, r) =>
-          products.flatMap((p, i) => {
-            const start = (i * cycle) / products.length + r * 0.45;
-            return tail.map(
-              (t) =>
-                `<circle r="${t.r}" fill="${p.color}" opacity="${t.opacity}">` +
-                `<animateMotion dur="${cycle}s" begin="-${(cycle + start - t.lag).toFixed(2)}s" repeatCount="indefinite" path="${d}"/>` +
-                `</circle>`,
-            );
-          }),
-        )
-        .join('');
-
-  const nodes = boxes
-    .map(
-      (b) =>
-        `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="44" rx="8" fill="${node}" stroke="${line}"/>` +
-        `<text x="${b.x + b.w / 2}" y="${b.y + 28}" text-anchor="middle" class="mono" fill="${ink}">${b.label}</text>`,
-    )
-    .join('');
-
-  const columns = [
-    [65, 'browser'],
-    [320, 'api'],
-    [545, 'database'],
-  ]
-    .map(([x, t]) => `<text x="${x}" y="2" text-anchor="middle" class="axis">${t}</text>`)
-    .join('');
-
-  const rules = products
-    .map(
-      (p, i) =>
-        `<text x="480" y="${134 + i * 25}" class="rule${animated ? ` r${i}` : ''}" fill="${p.color}">${escape(p.rule)}</text>`,
-    )
-    .join('');
-
-  const legend = products
-    .map(
-      (p, i) =>
-        `<circle cx="${6 + i * 150}" cy="274" r="5" fill="${p.color}"/>` +
-        `<text x="${20 + i * 150}" y="280" class="legend">${p.name}</text>`,
-    )
-    .join('');
-
-  return columns + tracks + packets + nodes + rules + legend;
+// The classic rotating torus, one full turn on both axes so the loop closes.
+function torus(turn) {
+  const a = turn * 2 * Math.PI;
+  const b = turn * 2 * Math.PI;
+  const [sa, ca, sb, cb] = [Math.sin(a), Math.cos(a), Math.sin(b), Math.cos(b)];
+  const chars = Array.from({ length: lines }, () => Array(cols).fill(' '));
+  const depth = Array.from({ length: lines }, () => Array(cols).fill(0));
+  for (let j = 0; j < 2 * Math.PI; j += 0.07) {
+    for (let i = 0; i < 2 * Math.PI; i += 0.025) {
+      const [si, ci, sj, cj] = [Math.sin(i), Math.cos(i), Math.sin(j), Math.cos(j)];
+      const ring = 0.72 * cj + 2;
+      const near = 1 / (si * ring * sa + 0.72 * sj * ca + 5);
+      const t = si * ring * ca - 0.72 * sj * sa;
+      const x = Math.floor(cols / 2 + 30 * near * (ci * ring * cb - t * sb));
+      const y = Math.floor(lines / 2 + 15 * near * (ci * ring * sb + t * cb));
+      if (x < 0 || x >= cols || y < 0 || y >= lines || near <= depth[y][x]) continue;
+      const light = 8 * ((sj * sa - si * cj * ca) * cb - si * cj * sa - sj * ca - ci * cj * sb);
+      depth[y][x] = near;
+      chars[y][x] = shades[Math.max(0, Math.floor(light))];
+    }
+  }
+  // Renderers collapse runs of plain spaces in SVG text, so pad with no-break ones.
+  return chars.map((row) => row.join('').trimEnd().replaceAll(' ', '\u00a0'));
 }
 
-function escape(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function spinner({ x, y, size, leading, motion }) {
+  const height = lines * leading;
+  const count = motion ? frames : 1;
+  const text = [];
+  for (let f = 0; f < count; f++) {
+    torus(motion ? f / frames : 0.12).forEach((row, i) => {
+      if (row) text.push(`<text y="${+(f * height + (i + 0.8) * leading).toFixed(1)}">${row}</text>`);
+    });
+  }
+  return {
+    css: motion
+      ? `.reel{animation:reel ${seconds}s steps(${frames}) infinite}@keyframes reel{to{transform:translateY(-${frames * height}px)}}`
+      : '',
+    svg:
+      `<defs><clipPath id="window"><rect width="${cols * size * 0.62}" height="${height - 3}"/></clipPath>` +
+      `<linearGradient id="tint" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${height}" spreadMethod="repeat">` +
+      `<stop offset=".1" stop-color="#7ff0f3"/><stop offset=".55" stop-color="${accent}"/><stop offset=".95" stop-color="#8b9bff"/></linearGradient></defs>` +
+      `<g transform="translate(${x} ${y})" clip-path="url(#window)"><g class="reel" fill="url(#tint)" font-size="${size}">${text.join('')}</g></g>`,
+  };
 }
 
-function styles(animated) {
-  const base = `
- text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
- .mono,.rule,.axis{font-family:ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace}
- .name{font-size:66px;font-weight:700;letter-spacing:-1.8px;fill:${ink}}
- .role{font-size:24px;font-weight:500;fill:${ink}}
- .note{font-size:19px;fill:${muted}}
- .mono{font-size:17px}
- .axis{font-size:15px;fill:${muted}}
- .rule{font-size:16px}
- .legend{font-size:17px;fill:${ink}}`;
-  if (!animated) return base;
-  const step = ruleCycle / products.length;
-  const delays = products.map((_, i) => ` .r${i}{animation-delay:${(i * step).toFixed(0)}s}`).join('\n');
-  return `${base}
- .rule{opacity:.55;animation:lit ${ruleCycle}s infinite}
-${delays}
- @keyframes lit{0%,25%{opacity:1}30%,100%{opacity:.55}}`;
-}
-
-function frame(width, height, body, animated) {
+function build({ width, height, reel, x, y, name, font, gap, step, motion }) {
+  const spin = spinner({ ...reel, motion });
+  let clock = 0.4;
+  const typed = (text, seconds) => {
+    if (!motion) return '';
+    const style = ` class="type" style="animation-duration:${seconds.toFixed(2)}s;animation-delay:${clock.toFixed(2)}s;animation-timing-function:steps(${text.length})"`;
+    clock += seconds + 0.12;
+    return style;
+  };
+  const command = 'neofetch';
+  const out = [
+    `<text x="${x}" y="${y}" font-size="${font}" fill="${green}">$</text>`,
+    `<text x="${x + font * 1.3}" y="${y}" font-size="${font}" fill="${ink}"${typed(command, 0.7)}>${command}</text>`,
+    `<text x="${x}" y="${y + name * 1.6}" font-size="${name}" font-weight="700" fill="${ink}"${typed('Hasan Bera Kabadayı', 0.7)}>Hasan Bera Kabadayı</text>`,
+  ];
+  const start = y + name * 1.6 + step * 1.35;
+  rows.forEach(([key, value], i) => {
+    const top = start + i * step;
+    out.push(
+      `<g${typed(key + value, 0.45)}><text x="${x}" y="${top}" font-size="${font}" fill="${accent}">${key}</text>` +
+        `<text x="${x + gap}" y="${top}" font-size="${font}" fill="#c9d1db">${value}</text></g>`,
+    );
+  });
+  const end = start + rows.length * step + step * 0.2;
+  out.push(
+    `<g${motion ? ` class="show" style="animation-delay:${clock.toFixed(2)}s"` : ''}><text x="${x}" y="${end}" font-size="${font}" fill="${green}">$</text>` +
+      `<rect class="cursor" x="${x + font * 1.3}" y="${end - font * 0.85}" width="${font * 0.6}" height="${font * 1.1}" fill="${ink}"/></g>`,
+  );
+  const lights = ['#ff5f57', '#febc2e', '#28c840']
+    .map((color, i) => `<circle cx="${28 + i * 22}" cy="22" r="6.5" fill="${color}"/>`)
+    .join('');
+  const css = motion
+    ? `${spin.css}
+ .type{animation-name:type;animation-fill-mode:backwards}
+ @keyframes type{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+ .show{animation:show .01s backwards}
+ @keyframes show{from{opacity:0}}
+ .cursor{animation:blink 1.1s steps(1) infinite}
+ @keyframes blink{50%{opacity:0}}`
+    : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="t d">
 <title id="t">Hasan Bera Kabadayı, full-stack developer</title>
-<desc id="d">Four products, HookWatch, PayTrack, SlotBook and TaskBoard, each built on three stacks: React with Express, Angular with Spring Boot, and Angular with ASP.NET Core, all on PostgreSQL.</desc>
-<style>${styles(animated)}
+<desc id="d">${rows.map(([key, value]) => `${key}: ${value}`).join('. ')}.</desc>
+<style>
+ text{font-family:ui-monospace,SFMono-Regular,'Cascadia Mono',Consolas,Menlo,'DejaVu Sans Mono',monospace}
+ ${css}
 </style>
-<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1a212b"/></pattern></defs>
 <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="14" fill="${panel}" stroke="${line}"/>
-<rect x="12" y="12" width="${width - 24}" height="${height - 24}" rx="8" fill="url(#grid)"/>
-${body}
+<path d="M1,44 V15 A14,14 0 0 1 15,1 H${width - 15} A14,14 0 0 1 ${width - 1},15 V44 Z" fill="${bar}"/>
+<path d="M1,44.5 H${width - 1}" stroke="${line}"/>
+${lights}<text x="${width / 2}" y="28" text-anchor="middle" font-size="16" fill="${muted}">hassanbera@github</text>
+${spin.svg}
+${out.join('\n')}
 </svg>
 `;
 }
 
-function desktop(animated) {
-  const body = `<text x="56" y="158" class="name">Hasan Bera</text>
-<text x="56" y="228" class="name">Kabadayı</text>
-<text x="58" y="278" class="role">Full-stack developer</text>
-<text x="58" y="312" class="note">Four products, each built on three stacks.</text>
-<g transform="translate(520 62)">${diagram(animated)}</g>`;
-  return frame(1200, 400, body, animated);
-}
+const desktop = {
+  width: 1200, height: 460, x: 500, y: 104, name: 38, font: 20, gap: 138, step: 34,
+  reel: { x: 34, y: 66, size: 16, leading: 16.4 },
+};
+const mobile = {
+  width: 640, height: 830, x: 34, y: 450, name: 38, font: 19, gap: 118, step: 38,
+  reel: { x: 112, y: 58, size: 15, leading: 15.4 },
+};
 
-function mobile(animated) {
-  const body = `<text x="40" y="104" class="name">Hasan Bera</text>
-<text x="40" y="174" class="name">Kabadayı</text>
-<text x="42" y="222" class="role">Full-stack developer</text>
-<text x="42" y="256" class="note">Four products, each built on three stacks.</text>
-<g transform="translate(42 318)">${diagram(animated)}</g>`;
-  return frame(730, 650, body, animated);
+for (const [file, options] of [
+  ['hero', { ...desktop, motion: true }],
+  ['hero-static', { ...desktop, motion: false }],
+  ['hero-mobile', { ...mobile, motion: true }],
+  ['hero-mobile-static', { ...mobile, motion: false }],
+]) {
+  writeFileSync(new URL(`../assets/${file}.svg`, import.meta.url), build(options));
 }
-
-const out = new URL('../assets/', import.meta.url);
-writeFileSync(new URL('hero.svg', out), desktop(true));
-writeFileSync(new URL('hero-static.svg', out), desktop(false));
-writeFileSync(new URL('hero-mobile.svg', out), mobile(true));
-writeFileSync(new URL('hero-mobile-static.svg', out), mobile(false));
